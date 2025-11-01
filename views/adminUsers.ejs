@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Users & Bookings - Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Users & Bookings</h2>
+    <a href="/admin/dashboard">← Back</a>
+    <hr>
+
+    <h3>Registered Users</h3>
+    <% if (!users || users.length === 0) { %>
+      <p>No users yet.</p>
+    <% } else { %>
+      <% users.forEach(u => { %>
+        <p>👤 <b><%= u.name %></b> — <%= u.email %></p>
+      <% }) %>
+    <% } %>
+
+    <hr>
+    <h3>All Bookings</h3>
+    <% if (!bookings || bookings.length === 0) { %>
+      <p>No bookings yet.</p>
+    <% } else { %>
+      <% bookings.forEach(b => { %>
+        <p>🧾 <b><%= b.user.name %></b> booked <b><%= b.hotel.name %></b> on <%= b.date %></p>
+      <% }) %>
+    <% } %>
+  </div>
+</body>
+</html>

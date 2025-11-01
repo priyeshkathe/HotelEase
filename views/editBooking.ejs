@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Edit Booking - HotelEase</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Edit Booking</h2>
+    <p>Hotel: <strong><%= booking.hotel.name %></strong></p>
+    <form action="/edit-booking/<%= booking._id %>" method="POST">
+      <label for="date">New Booking Date:</label>
+      <input type="date" name="date" id="date" value="<%= booking.date.toISOString().split('T')[0] %>" required>
+      <button type="submit">Update</button>
+    </form>
+    <a href="/mybookings">← Back to My Bookings</a>
+  </div>
+</body>
+</html>

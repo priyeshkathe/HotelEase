@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>My Bookings - HotelEase</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>My Bookings</h2>
+    <nav>
+      <a href="/dashboard">← Back to Hotels</a> |
+      <a href="/logout">Logout</a>
+    </nav>
+
+    <% if (!bookings || bookings.length === 0) { %>
+      <p>You have no bookings.</p>
+    <% } else { %>
+      <div class="grid">
+        <% bookings.forEach(b => { %>
+          <div class="card">
+            <img src="<%= b.hotel.image %>" alt="<%= b.hotel.name %>" class="thumb">
+            <h4><%= b.hotel.name %></h4>
+            <p>📅 Date: <%= b.date %></p>
+            <a class="delete" href="/cancel-booking/<%= b._id %>">Cancel Booking</a>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

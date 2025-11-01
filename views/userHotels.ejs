@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hotels | HotelEase</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, <%= user.name %>!</h2>
+    <nav>
+      <a href="/mybookings">📖 My Bookings</a>
+      <a href="/logout">🚪 Logout</a>
+    </nav>
+
+    <h3>Available Hotels</h3>
+    <% if (hotels.length === 0) { %>
+      <p>No hotels available right now.</p>
+    <% } else { %>
+      <% hotels.forEach(hotel => { %>
+        <div class="card">
+          <img src="<%= hotel.image %>" width="200">
+          <h4><%= hotel.name %></h4>
+          <p>📍 <%= hotel.location %></p>
+          <p>💰 ₹<%= hotel.price %> / night</p>
+
+          <form action="/book/<%= hotel._id %>" method="POST">
+            <label>Select Date:</label>
+            <input type="date" name="date" required>
+            <button type="submit">Book Now</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</body>
+</html>

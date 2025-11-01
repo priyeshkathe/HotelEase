@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard - HotelEase</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, <%= user.name %> (Admin)</h2>
+    <% if (message) { %><p class="msg"><%= message %></p><% } %>
+    <nav>
+      <a href="/admin/add-hotel">➕ Add Hotel</a> |
+      <a href="/admin/users">👥 Users & Bookings</a> |
+      <a href="/logout">Logout</a>
+    </nav>
+
+    <h3>All Hotels</h3>
+    <% if (!hotels || hotels.length === 0) { %>
+      <p>No hotels added yet.</p>
+    <% } else { %>
+      <div class="grid">
+        <% hotels.forEach(hotel => { %>
+          <div class="card">
+            <img src="<%= hotel.image %>" alt="<%= hotel.name %>" class="thumb">
+            <h4><%= hotel.name %></h4>
+            <p>📍 <%= hotel.location %></p>
+            <p>💰 ₹<%= hotel.price %> / night</p>
+            <a class="delete" href="/admin/delete-hotel/<%= hotel._id %>">🗑 Delete</a>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Hotels - HotelEase</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, <%= user.name %>!</h2>
+    <% if (message) { %><p class="msg"><%= message %></p><% } %>
+    <nav>
+      <a href="/mybookings">📖 My Bookings</a> |
+      <a href="/logout">Logout</a>
+    </nav>
+
+    <h3>Available Hotels</h3>
+    <% if (!hotels || hotels.length === 0) { %>
+      <p>No hotels available.</p>
+    <% } else { %>
+      <div class="grid">
+        <% hotels.forEach(hotel => { %>
+          <div class="card">
+            <img src="<%= hotel.image %>" alt="<%= hotel.name %>" class="thumb">
+            <h4><%= hotel.name %></h4>
+            <p>📍 <%= hotel.location %></p>
+            <p>💰 ₹<%= hotel.price %> / night</p>
+
+            <form action="/book/<%= hotel._id %>" method="POST">
+              <label>Book date:</label><br>
+              <input type="date" name="date" required>
+              <button type="submit">Book Now</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
